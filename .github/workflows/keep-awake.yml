@@ -1,0 +1,32 @@
+# Published with the central site as .github/workflows/keep-awake.yml (npm run publish:central).
+#
+# Free Supabase projects are paused after a week without use. Once a day this
+# asks the central site's database, and the demo's, one harmless question with
+# the public keys in config.js, so neither goes a week unused. If one does not
+# answer, the run fails and GitHub emails you.
+name: Keep the databases awake
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask each database one question
+        run: node .github/keep-awake.mjs config.js
+      - name: Keep this daily run switched on
+        # GitHub switches off scheduled runs in a repository nobody has pushed to
+        # for 60 days; switching it on again each day keeps it running.
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-awake.yml/enable"

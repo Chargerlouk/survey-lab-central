@@ -302,6 +302,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 .btn.primary:hover { filter: brightness(1.06) saturate(1.05); box-shadow: 0 0 22px var(--accent-glow); }
 .btn.danger { color: var(--bad); }
 .btn.danger:hover { border-color: var(--bad); }
+a.btn { display: inline-block; }
+a.btn:not(.link):hover { text-decoration: none; }
 .btn.link { border: 0; background: none; padding: 4px 6px; color: var(--accent); }
 .btn.link:hover { text-decoration: underline; text-underline-offset: 3px; background: none; }
 .btn.link.danger { color: var(--bad); }
@@ -332,6 +334,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outlin
 /* ---- Sign-in, dialog, toast ------------------------------------------ */
 .signin { max-width: 440px; margin: 12vh auto 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-lift); backdrop-filter: blur(10px); }
 .signin .brand { padding: 0; margin-bottom: 24px; }
+.signin .steps { margin: 4px 0 16px; }
 .signin h1 { font-family: var(--font-display); font-size: 28px; font-weight: 450; letter-spacing: -.025em; margin: 0 0 4px; }
 
 dialog { border: 1px solid var(--line); border-radius: var(--radius); padding: 0; background: var(--bg); color: var(--ink); width: min(440px, calc(100vw - 32px)); box-shadow: var(--shadow-lift); }

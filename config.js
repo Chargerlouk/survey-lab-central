@@ -1,4 +1,4 @@
-// Survey Lab Central, online. Built with:  npm run build:central   Published with:  npm run publish:central
+// Survey Odyssey Central, online. Built with:  npm run build:central   Published with:  npm run publish:central
 //
 // supabaseUrl / publishableKey: the central site's OWN Supabase project
 // ("Survey Overwatch", in its own Supabase account) and its PUBLIC key — safe
